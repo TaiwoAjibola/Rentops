@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { categories, amenities, locations, partners, users, partnerMembers, unitMedia as demoUnitMedia, promotions as demoPromotions, agentPartners, agentListings, channelConnections, DEMO_NOW, id } from "@/lib/demo-data";
+import { categories, amenities, locations, partners, users, partnerMembers, unitMedia as demoUnitMedia, promotions as demoPromotions, agentPartners, agentListings, channelConnections, partnerPortfolioSettings, DEMO_NOW, id } from "@/lib/demo-data";
 
 type Row = Record<string, any>;
 type Store = Record<string, Row[]>;
@@ -144,6 +144,7 @@ const seedStore: Store = {
   agentPartner: agentPartners,
   agentListing: agentListings,
   channelConnection: channelConnections,
+  partnerPortfolioSetting: partnerPortfolioSettings,
   auditLog: [],
   session: [],
   passwordResetToken: [],
@@ -294,6 +295,7 @@ const relationMap: Record<string, Record<string, { kind: 'one'|'many'; target: s
   agentPartner: { listings: { kind:'many', target:'agentListing', ref:'agentPartnerId' }, partner: { kind:'one', target:'partner', fk:'partnerId' } },
   agentListing: { agentPartner: { kind:'one', target:'agentPartner', fk:'agentPartnerId' }, property: { kind:'one', target:'property', fk:'propertyId' } },
   channelConnection: { property: { kind:'one', target:'property', fk:'propertyId' }, partner: { kind:'one', target:'partner', fk:'partnerId' } },
+  partnerPortfolioSetting: { partner: { kind:'one', target:'partner', fk:'partnerId' } },
 };
 
 function relationTarget(model: string, key: string) {
