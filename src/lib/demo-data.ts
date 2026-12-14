@@ -55,8 +55,8 @@ export const promotions = [
 ];
 
 export const agentPartners = [
-  { id:id('agent',1), name:'Tomiwa Travels', slug:'tomiwa-travels', email:'agent.tomiwa@example.com', phone:'+2348011111111', status:'ACTIVE', markupPercent:5, partnerId:id('prt',1), portfolioCode:'AG-TOMIWA', createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
-  { id:id('agent',2), name:'StayWithLola', slug:'staywithlola', email:'lola@example.com', phone:'+2348022222222', status:'ACTIVE', markupPercent:7, partnerId:id('prt',2), portfolioCode:'AG-LOLA', createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('agent',1), name:'Tomiwa Travels', slug:'tomiwa-travels', email:'agent.tomiwa@example.com', phone:'+2348011111111', status:'ACTIVE', markupPercent:5, commissionType:'PERCENTAGE', commissionValue:10, leadFee:500000, payoutTrigger:'ON_CHECKIN', notes:'Pays 10% of booking subtotal after check-in + ₦5,000 per qualified lead.', partnerId:id('prt',1), portfolioCode:'AG-TOMIWA', createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('agent',2), name:'StayWithLola', slug:'staywithlola', email:'lola@example.com', phone:'+2348022222222', status:'ACTIVE', markupPercent:7, commissionType:'FIXED_PER_BOOKING', commissionValue:1500000, leadFee:0, payoutTrigger:'ON_PAYMENT', notes:'Flat ₦15,000 per confirmed booking.', partnerId:id('prt',2), portfolioCode:'AG-LOLA', createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
 ];
 
 export const agentListings = [

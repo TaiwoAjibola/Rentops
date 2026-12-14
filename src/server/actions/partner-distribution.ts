@@ -17,6 +17,12 @@ export async function upsertAgentPartnerAction(_state: ActionState, formData: Fo
   const name = String(formData.get("name") ?? "").trim();
   if (!name) return { error: "Agent name is required." };
   const markupPercent = Math.min(10, Math.max(0, Number(formData.get("markupPercent") ?? 0)));
+  const commissionType = String(formData.get("commissionType") ?? "PERCENTAGE");
+  const commissionValueRaw = Number(formData.get("commissionValue") ?? 0);
+  const commissionValue = commissionType === 'PERCENTAGE' ? Math.min(100, Math.max(0, commissionValueRaw)) : Math.max(0, Math.round(commissionValueRaw * 100));
+  const leadFee = Math.max(0, Math.round(Number(formData.get("leadFee") ?? 0) * 100));
+  const payoutTrigger = String(formData.get("payoutTrigger") ?? "ON_CHECKIN");
+  const notes = String(formData.get("notes") ?? "").trim() || null;
   const data: any = {
     name,
     slug: slugify(name) || `agent-${Date.now()}`,
@@ -24,6 +30,11 @@ export async function upsertAgentPartnerAction(_state: ActionState, formData: Fo
     phone: String(formData.get("phone") ?? "").trim() || null,
     status: String(formData.get("status") ?? "ACTIVE"),
     markupPercent,
+    commissionType,
+    commissionValue,
+    leadFee,
+    payoutTrigger,
+    notes,
     partnerId: ctx.partner.id,
     portfolioCode: String(formData.get("portfolioCode") ?? "").trim() || `AG-${name.slice(0,4).toUpperCase()}-${Math.floor(Math.random()*900+100)}`,
   };
