@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { categories, amenities, locations, partners, users, partnerMembers, unitMedia as demoUnitMedia, DEMO_NOW, id } from "@/lib/demo-data";
+import { categories, amenities, locations, partners, users, partnerMembers, unitMedia as demoUnitMedia, promotions as demoPromotions, agentPartners, agentListings, channelConnections, DEMO_NOW, id } from "@/lib/demo-data";
 
 type Row = Record<string, any>;
 type Store = Record<string, Row[]>;
@@ -140,7 +140,10 @@ const seedStore: Store = {
   cancellationPolicy: cancellationPolicies,
   propertyVerificationCheck: [],
   dueDiligencePolicy: [],
-  promotion: [],
+  promotion: demoPromotions,
+  agentPartner: agentPartners,
+  agentListing: agentListings,
+  channelConnection: channelConnections,
   auditLog: [],
   session: [],
   passwordResetToken: [],
@@ -287,6 +290,10 @@ const relationMap: Record<string, Record<string, { kind: 'one'|'many'; target: s
   unitRate: { unit: { kind:'one', target:'unit', fk:'unitId' } },
   seasonalRate: { unit: { kind:'one', target:'unit', fk:'unitId' } },
   propertyFee: {},
+  promotion: { partner: { kind:'one', target:'partner', fk:'partnerId' }, property: { kind:'one', target:'property', fk:'propertyId' } },
+  agentPartner: { listings: { kind:'many', target:'agentListing', ref:'agentPartnerId' }, partner: { kind:'one', target:'partner', fk:'partnerId' } },
+  agentListing: { agentPartner: { kind:'one', target:'agentPartner', fk:'agentPartnerId' }, property: { kind:'one', target:'property', fk:'propertyId' } },
+  channelConnection: { property: { kind:'one', target:'property', fk:'propertyId' }, partner: { kind:'one', target:'partner', fk:'partnerId' } },
 };
 
 function relationTarget(model: string, key: string) {
@@ -463,12 +470,31 @@ function makeDelegate(model: string) {
       const where = normalizeWhere(args.where || {});
       let row = where.id ? getById(model, where.id) : getCollection(model).find(r => matchWhere(r, where, model));
       if (!row) { const newRow: Row = { id: where.id ?? id(model.slice(0,3), 999), ...args.data, createdAt: now, updatedAt: now }; getCollection(model).push(newRow); return project(newRow, args, model); }
-      Object.assign(row, args.data || {}, { updatedAt: now });
+      const data: any = { ...(args.data || {}) };
+      for (const [k,v] of Object.entries(data)) {
+        if (v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Date)) {
+          if ('increment' in (v as any)) { row[k] = (Number(row[k]) || 0) + Number((v as any).increment); delete data[k]; continue; }
+          if ('decrement' in (v as any)) { row[k] = (Number(row[k]) || 0) - Number((v as any).decrement); delete data[k]; continue; }
+          if ('set' in (v as any)) { data[k] = (v as any).set; continue; }
+        }
+      }
+      Object.assign(row, data, { updatedAt: now });
       return project(row, args, model);
     },
     async updateMany(args: any = {}) {
       const rows = getCollection(model).filter(r => matchWhere(r, normalizeWhere(args.where), model));
-      for (const r of rows) Object.assign(r, args.data || {}, { updatedAt: now });
+      const data: any = { ...(args.data || {}) };
+      for (const r of rows) {
+        const patch: any = { ...data };
+        for (const [k,v] of Object.entries(patch)) {
+          if (v && typeof v === 'object' && !Array.isArray(v) && !(v instanceof Date)) {
+            if ('increment' in (v as any)) { r[k] = (Number(r[k]) || 0) + Number((v as any).increment); delete patch[k]; continue; }
+            if ('decrement' in (v as any)) { r[k] = (Number(r[k]) || 0) - Number((v as any).decrement); delete patch[k]; continue; }
+            if ('set' in (v as any)) { patch[k] = (v as any).set; continue; }
+          }
+        }
+        Object.assign(r, patch, { updatedAt: now });
+      }
       return { count: rows.length };
     },
     async upsert(args: any = {}) {

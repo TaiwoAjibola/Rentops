@@ -47,6 +47,31 @@ export const partnerMembers = [
   { id:id('pm',2), partnerId:id('prt',2), userId:id('usr',5), role:'OWNER', permissions:null, jobTitle:'Owner', status:'ACTIVE', invitedById:null, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
 ];
 
+
+export const promotions = [
+  { id:id('promo',1), code:'WELCOME10', description:'10% off your first booking', type:'PERCENTAGE', value:10, scope:'ALL', partnerId:null, categoryId:null, propertyId:null, maxDiscount:5000000, minAmount:5000000, startsAt:new Date('2026-01-01T00:00:00.000Z'), endsAt:new Date('2027-12-31T00:00:00.000Z'), usageLimit:500, usedCount:12, isActive:true, createdById:id('usr',1), createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('promo',2), code:'LEKKI5', description:'5% off Lekki Shortlets stays', type:'PERCENTAGE', value:5, scope:'PARTNER', partnerId:id('prt',2), categoryId:null, propertyId:null, maxDiscount:3000000, minAmount:0, startsAt:new Date('2026-01-01T00:00:00.000Z'), endsAt:new Date('2027-12-31T00:00:00.000Z'), usageLimit:null, usedCount:3, isActive:true, createdById:id('usr',5), createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('promo',3), code:'FLAT20K', description:'₦20,000 off stays above ₦150,000', type:'FIXED_AMOUNT', value:2000000, scope:'ALL', partnerId:null, categoryId:null, propertyId:null, maxDiscount:null, minAmount:15000000, startsAt:new Date('2026-01-01T00:00:00.000Z'), endsAt:new Date('2027-06-30T00:00:00.000Z'), usageLimit:100, usedCount:8, isActive:true, createdById:id('usr',1), createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+];
+
+export const agentPartners = [
+  { id:id('agent',1), name:'Tomiwa Travels', slug:'tomiwa-travels', email:'agent.tomiwa@example.com', phone:'+2348011111111', status:'ACTIVE', markupPercent:5, partnerId:id('prt',1), portfolioCode:'AG-TOMIWA', createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('agent',2), name:'StayWithLola', slug:'staywithlola', email:'lola@example.com', phone:'+2348022222222', status:'ACTIVE', markupPercent:7, partnerId:id('prt',2), portfolioCode:'AG-LOLA', createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+];
+
+export const agentListings = [
+  { id:id('alist',1), agentPartnerId:id('agent',1), propertyId:id('prop',1), isActive:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('alist',2), agentPartnerId:id('agent',1), propertyId:id('prop',2), isActive:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('alist',3), agentPartnerId:id('agent',2), propertyId:id('prop',2), isActive:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('alist',4), agentPartnerId:id('agent',2), propertyId:id('prop',3), isActive:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+];
+
+export const channelConnections = [
+  { id:id('ch',1), partnerId:id('prt',1), propertyId:id('prop',1), provider:'AIRBNB', status:'CONNECTED', externalListingId:'airbnb-grand-001', lastSyncAt:new Date('2026-11-23T10:30:00.000Z'), lastError:null, syncRates:true, syncAvailability:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('ch',2), partnerId:id('prt',1), propertyId:id('prop',1), provider:'BOOKING_COM', status:'PENDING', externalListingId:null, lastSyncAt:null, lastError:'Awaiting provider account mapping (demo).', syncRates:true, syncAvailability:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('ch',3), partnerId:id('prt',2), propertyId:id('prop',2), provider:'AIRBNB', status:'CONNECTED', externalListingId:'airbnb-lekki-201', lastSyncAt:new Date('2026-11-23T09:15:00.000Z'), lastError:null, syncRates:true, syncAvailability:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+  { id:id('ch',4), partnerId:id('prt',2), propertyId:id('prop',3), provider:'CHANNEX', status:'ERROR', externalListingId:'chx-8891', lastSyncAt:new Date('2026-11-22T18:00:00.000Z'), lastError:'Rate push failed: missing room mapping (demo).', syncRates:true, syncAvailability:true, createdAt:DEMO_NOW, updatedAt:DEMO_NOW },
+];
 export const unitMedia = [
   { id:id('um',1), unitId:id('unit',1), type:'IMAGE', url:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1400&q=80', caption:'Bedroom', publicId:null, mimeType:null, size:null, width:1400, height:933, sortOrder:0, meta:null, createdAt:DEMO_NOW },
   { id:id('um',2), unitId:id('unit',1), type:'IMAGE', url:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1400&q=80', caption:'Bathroom', publicId:null, mimeType:null, size:null, width:1400, height:933, sortOrder:1, meta:null, createdAt:DEMO_NOW },

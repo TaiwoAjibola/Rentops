@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { AlertTriangle, CalendarRange, Loader2, Lock, ShieldCheck } from "lucide-react";
 
@@ -10,6 +10,7 @@ import { Callout } from "@/components/ui/data";
 import { PriceBreakdown } from "@/components/ui/price";
 import { UnitPicker } from "@/components/public/unit-picker";
 import { previewStay, startBooking, type StayPreview } from "@/server/actions/booking";
+import { validatePromotionCode } from "@/server/actions/promotions";
 import { addDays, describeDuration, toISODate, toUtcDate } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { VERIFICATION_TYPE_LABELS } from "@/lib/constants";
@@ -71,6 +72,8 @@ export function BookingWidget({
 
   const [preview, setPreview] = useState<StayPreview | null>(null);
   const [loading, setLoading] = useState(false);
+  const [promoMsg, setPromoMsg] = useState<{ok:boolean; text:string} | null>(null);
+  const [checkingPromo, startCheckPromo] = useTransition();
   const [formState, formAction, submitting] = useActionState(startBooking, null);
 
   const selectedUnit = units.find((unit) => unit.id === unitId);
@@ -364,14 +367,26 @@ export function BookingWidget({
               <Label htmlFor="widget-promo" className="text-[12px]">
                 Promo code
               </Label>
-              <Input
-                id="widget-promo"
-                name="promotionCode"
-                value={promotionCode}
-                onChange={(event) => setPromotionCode(event.target.value.toUpperCase())}
-                placeholder="e.g. LAGOS15"
-                className="h-10 text-[13.5px] uppercase"
-              />
+              <div className="flex gap-2">
+                <Input
+                  id="widget-promo"
+                  name="promotionCode"
+                  value={promotionCode}
+                  onChange={(event) => { setPromotionCode(event.target.value.toUpperCase()); setPromoMsg(null); }}
+                  placeholder="e.g. WELCOME10"
+                  className="h-10 text-[13.5px] uppercase"
+                />
+                <Button type="button" variant="secondary" className="h-10 shrink-0 px-3 text-[12px]" disabled={checkingPromo || !promotionCode.trim()} onClick={() => {
+                  const code = promotionCode.trim();
+                  const subtotal = (preview && preview.ok ? preview.quote.accommodationSubtotal : 0);
+                  startCheckPromo(async () => {
+                    const res = await validatePromotionCode({ code, propertyId, subtotal });
+                    setPromoMsg(res.ok ? { ok: true, text: `Code applied: ${res.label}.` } : { ok: false, text: res.error });
+                  });
+                }}>{checkingPromo ? "Checking..." : "Apply"}</Button>
+              </div>
+              {promoMsg ? <p className={`mt-1.5 text-[12px] ${promoMsg.ok ? "text-emerald-700" : "text-red-600"}`}>{promoMsg.text}</p> : null}
+              <p className="mt-1.5 text-[11.5px] text-ink-500">Discount is applied to the quote when the code is valid.</p>
             </div>
           </div>
         </details>

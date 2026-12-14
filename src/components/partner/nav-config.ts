@@ -39,6 +39,15 @@ export const PARTNER_NAV: PartnerNavGroup[] = [
     ],
   },
   {
+    title: "Distribution",
+    items: [
+      { href: "/partner/channels", label: "Channels & OTA sync", icon: CalendarClock, permission: "settings.manage" },
+      { href: "/partner/agents", label: "Agent network", icon: Users, permission: "settings.manage" },
+      { href: "/partner/promotions", label: "Promotions", icon: Banknote, permission: "settings.manage" },
+      { href: "/partner/portfolio", label: "Mini-site / portfolio", icon: Building2, permission: "property.view" },
+    ],
+  },
+  {
     title: "Money",
     items: [
       { href: "/partner/payments", label: "Payments", icon: Wallet, permission: "finance.view" },
